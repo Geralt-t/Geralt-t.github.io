@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nguyễn Quang Duy — Unity Developer</title>
+<meta name="description" content="Portfolio của Nguyễn Quang Duy — Unity Developer, phát triển game mobile casual. 3 game trên Google Play, Crazy Zoo Sounds đạt 500K+ lượt tải.">
+<meta property="og:title" content="Nguyễn Quang Duy — Unity Developer">
+<meta property="og:description" content="Unity Developer · 3 game trên Google Play · 500K+ lượt tải">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d12; --bg2:#11141b; --card:#151923; --line:#232838;
+    --text:#e8eaf0; --muted:#9aa1b2; --accent:#7c5cff; --accent2:#22d3ee; --green:#34d399;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  .mono{font-family:'JetBrains Mono',monospace}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(11,13,18,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+  .links a:hover{color:var(--text)}
+  @media(max-width:760px){.links{display:none}}
+
+  /* hero */
+  .hero{position:relative;padding:110px 0 90px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-40% -20% auto auto;width:700px;height:700px;background:radial-gradient(circle,rgba(124,92,255,.28),transparent 60%);pointer-events:none}
+  .hero::after{content:"";position:absolute;left:-200px;bottom:-300px;width:600px;height:600px;background:radial-gradient(circle,rgba(34,211,238,.14),transparent 60%);pointer-events:none}
+  .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted);background:var(--bg2)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+  h1{font-size:clamp(40px,7vw,72px);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:22px 0 14px}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:18px;color:var(--muted);max-width:640px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:.2s}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{background:#6a48ff;transform:translateY(-2px)}
+  .btn.ghost{border:1px solid var(--line);background:var(--bg2)}
+  .btn.ghost:hover{border-color:var(--accent)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .stat b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em}
+  .stat span{font-size:13px;color:var(--muted)}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* sections */
+  section{padding:80px 0;border-top:1px solid var(--line)}
+  .eyebrow{font-size:13px;color:var(--accent2);letter-spacing:.12em;text-transform:uppercase}
+  h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.025em;margin:8px 0 40px;font-weight:800}
+
+  /* games */
+  .games{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:900px){.games{grid-template-columns:1fr}}
+  .game{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+  .game:hover{transform:translateY(-4px);border-color:#3a3f55}
+  .cover{height:150px;display:flex;align-items:flex-end;justify-content:space-between;padding:18px;position:relative}
+  .cover .ico{font-size:52px;line-height:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+  .badge{background:rgba(0,0,0,.45);backdrop-filter:blur(6px);padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700}
+  .game .body{padding:22px;display:flex;flex-direction:column;flex:1}
+  .game h3{font-size:19px;letter-spacing:-.01em}
+  .meta{font-size:13px;color:var(--muted);margin:4px 0 14px}
+  ul.pts{list-style:none;font-size:14px;color:#c6cad6;display:grid;gap:8px;margin-bottom:18px}
+  ul.pts li{padding-left:18px;position:relative}
+  ul.pts li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:2px;background:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;margin-bottom:16px}
+  .chip{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+  .store{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--accent2)}
+  .store:hover{text-decoration:underline}
+
+  /* personal projects */
+  .personal{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media(max-width:900px){.personal{grid-template-columns:1fr}}
+  .thumb{position:relative;aspect-ratio:16/9;background:#000;display:block;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:.3s}
+  .thumb:hover img{opacity:1;transform:scale(1.03)}
+  .play{position:absolute;inset:0;display:grid;place-items:center}
+  .play i{width:64px;height:64px;border-radius:50%;background:rgba(124,92,255,.92);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .play i::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+  .row-links{display:flex;gap:18px;flex-wrap:wrap}
+
+  /* experience */
+  .timeline{display:grid;gap:20px}
+  .job{display:grid;grid-template-columns:220px 1fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  @media(max-width:760px){.job{grid-template-columns:1fr;gap:10px}}
+  .job .when{font-size:13px;color:var(--muted)}
+  .job .co{font-size:20px;font-weight:700;margin-top:4px}
+  .job .role{color:var(--accent2);font-size:14px;font-weight:600}
+  .now{display:inline-block;margin-top:10px;font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(52,211,153,.12);color:var(--green);border:1px solid rgba(52,211,153,.3)}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media(max-width:760px){.skills{grid-template-columns:1fr}}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .skill h4{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .skill h4 em{font-style:normal;font-size:18px}
+  .skill .chips{margin:0}
+  .skill .chip{color:#cfd3de}
+
+  /* edu + contact */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.two{grid-template-columns:1fr}}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .box h3{font-size:19px;margin-bottom:6px}
+  .contact{background:linear-gradient(135deg,rgba(124,92,255,.18),rgba(34,211,238,.08));border:1px solid #2f2a55;border-radius:24px;padding:48px;text-align:center}
+  .contact h2{margin-bottom:12px}
+  .contact p{color:var(--muted);max-width:560px;margin:0 auto 28px}
+  .contact .cta{justify-content:center;margin-top:0}
+  footer{padding:32px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">QuangDuy<span>.</span>dev</a>
+    <div class="links">
+      <a href="#games">Game đã phát hành</a>
+      <a href="#projects">Dự án cá nhân</a>
+      <a href="#experience">Kinh nghiệm</a>
+      <a href="#skills">Kỹ năng</a>
+      <a href="#contact">Liên hệ</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap" style="position:relative;z-index:1">
+    <span class="tag"><span class="dot"></span>Đang tìm kiếm cơ hội mới · Hà Nội</span>
+    <h1>Nguyễn Quang Duy<br><span class="grad">Unity Developer</span></h1>
+    <p class="lead">Hơn 1 năm kinh nghiệm phát triển game mobile casual. Đã phát hành 3 game trên Google Play, trong đó <b style="color:var(--text)">Crazy Zoo Sounds đạt 500K+ lượt tải</b>. Thế mạnh: core gameplay, Level Editor, tích hợp quảng cáo &amp; IAP, tối ưu hiệu năng mobile.</p>
+    <div class="cta">
+      <a class="btn primary" href="#games">Xem game đã làm →</a>
+      <a class="btn ghost" href="https://drive.google.com/file/d/1MZ9bO-meA7P3mOzEw_SY4cMcAM2DgJgO/view" target="_blank" rel="noopener">📄 Tải CV</a>
+      <a class="btn ghost" href="mailto:nquangduy123@gmail.com">✉ Email</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>500K+</b><span>Lượt tải Crazy Zoo Sounds</span></div>
+      <div class="stat"><b>3</b><span>Game trên Google Play</span></div>
+      <div class="stat"><b>1+ năm</b><span>Kinh nghiệm Unity</span></div>
+      <div class="stat"><b>850</b><span>TOEIC</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="games">
+  <div class="wrap">
+    <div class="eyebrow mono">// shipped</div>
+    <h2>Game đã phát hành</h2>
+    <div class="games">
+
+      <article class="game reveal">
+        <div class="cover" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">
+          <span class="ico">🦁</span><span class="badge">500K+ downloads</span>
+        </div>
+        <div class="body">
+          <h3>Crazy Zoo Sounds</h3>
+          <div class="meta">Main Developer · Team 1 người · 3/2026 – 6/2026</div>
+          <ul class="pts">
+            <li>Phát triển core gameplay; tích hợp AdMob, AppsFlyer, Firebase, Unity IAP.</li>
+            <li>Xây dựng hệ thống ghi âm (Audio Recording) và Save/Load dữ liệu người chơi.</li>
+            <li>Viết custom editor tự động hóa việc nhập Spine Animation và Sprite.</li>
+            <li>Tối ưu Particle System để chạy mượt trên máy cấu hình thấp.</li>
+          </ul>
+          <div class="chips"><span class="chip">Spine</span><span class="chip">Audio Recording</span><span class="chip">AdMob</span><span class="chip">Custom Editor</span></div>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.crazy.zoo.sounds" target="_blank" rel="noopener">▶ Google Play</a>
+        </div>
+      </article>
+
+      <article class="game reveal">
+        <div class="cover" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)">
+          <span class="ico">✨</span><span class="badge">20K+ downloads</span>
+        </div>
+        <div class="body">
+          <h3>Make It Shine: Makeover ASMR</h3>
+          <div class="meta">Main Developer · Team 1 người · 7/2026 – 11/2026</div>
+          <ul class="pts">
+            <li>Phát triển toàn bộ core gameplay, UI và hệ thống camera transition giữa các màn.</li>
+            <li>Tích hợp AppLovin MAX, AdMob, Firebase, AppsFlyer, Unity IAP; cấu hình quảng cáo qua Remote Config.</li>
+            <li>Xây dựng Level Editor &amp; asset tools; quản lý tài nguyên bằng Addressables.</li>
+            <li>Haptic/Sound Feedback, tinh chỉnh timing tương tác ASMR; làm Playable Ads.</li>
+          </ul>
+          <div class="chips"><span class="chip">Addressables</span><span class="chip">Remote Config</span><span class="chip">Playable Ads</span><span class="chip">Haptics</span></div>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.pl.make.it.shine.makeover.asmr" target="_blank" rel="noopener">▶ Google Play</a>
+        </div>
+      </article>
+
+      <article class="game reveal">
+        <div class="cover" style="background:linear-gradient(135deg,#0ea5e9,#1e3a8a)">
+          <span class="ico">🏀</span><span class="badge">Team 6 người</span>
+        </div>
+        <div class="body">
+          <h3>Prison Escape Journey</h3>
+          <div class="meta">Developer · Team 6 người · 8/2025 – 9/2025</div>
+          <ul class="pts">
+            <li>Thiết kế &amp; phát triển minigame ném bóng rổ: cơ chế chính, quỹ đạo chuyển động, logic gameplay.</li>
+            <li>Làm việc với Git trong team: tách nhánh theo tính năng, xử lý conflict, tích hợp code.</li>
+            <li>Triển khai các bản cập nhật, đảm bảo game ổn định và dễ mở rộng.</li>
+          </ul>
+          <div class="chips"><span class="chip">Physics</span><span class="chip">Git workflow</span><span class="chip">Teamwork</span></div>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.prison.escape.journey.simulator" target="_blank" rel="noopener">▶ Google Play</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow mono">// side projects</div>
+    <h2>Dự án cá nhân</h2>
+    <div class="personal">
+
+      <article class="game reveal">
+        <a class="thumb" href="https://www.youtube.com/watch?v=_amcCk-6T44" target="_blank" rel="noopener" aria-label="Xem demo PTIT Campus Tour">
+          <img src="https://img.youtube.com/vi/_amcCk-6T44/hqdefault.jpg" alt="PTIT Campus Tour demo" loading="lazy">
+          <span class="play"><i></i></span>
+        </a>
+        <div class="body">
+          <h3>PTIT Campus Tour</h3>
+          <div class="meta">Developer, Designer, 3D Modeler · Team 3 người · 3D RPG · 10/2025 – 12/2025</div>
+          <ul class="pts">
+            <li>Xây dựng hệ thống NPC Interaction, Dialogue, Quest và Economy/Trading.</li>
+            <li>Phát triển minigame Quiz và Basketball; Audio, UI, Scene Management, Timeline.</li>
+          </ul>
+          <div class="row-links">
+            <a class="store" href="https://www.youtube.com/watch?v=_amcCk-6T44" target="_blank" rel="noopener">▶ Demo</a>
+            <a class="store" href="https://github.com/D-an-nhom-co-Van-Anh/Graduation-PRJ-3D" target="_blank" rel="noopener">⌥ GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="game reveal">
+        <a class="thumb" href="https://www.youtube.com/watch?v=0NOk770eg8w" target="_blank" rel="noopener" aria-label="Xem demo City Defense Game">
+          <img src="https://img.youtube.com/vi/0NOk770eg8w/hqdefault.jpg" alt="City Defense Game demo" loading="lazy">
+          <span class="play"><i></i></span>
+        </a>
+        <div class="body">
+          <h3>City Defense Game</h3>
+          <div class="meta">Solo Developer · 3D Mobile Tower Defense · 7/2025 – 8/2025</div>
+          <ul class="pts">
+            <li>Xây dựng AI kẻ địch bằng State Machine; quản lý Enemy Wave.</li>
+            <li>Phát triển hệ thống đặt quân, nâng cấp và in-game economy.</li>
+          </ul>
+          <div class="row-links">
+            <a class="store" href="https://www.youtube.com/watch?v=0NOk770eg8w" target="_blank" rel="noopener">▶ Demo</a>
+            <a class="store" href="https://github.com/Geralt-t/City_Defense_Game" target="_blank" rel="noopener">⌥ GitHub</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow mono">// experience</div>
+    <h2>Kinh nghiệm làm việc</h2>
+    <div class="timeline">
+      <div class="job reveal">
+        <div>
+          <div class="when mono">2/2026 – Hiện tại</div>
+          <div class="co">Weup Game Studio</div>
+          <div class="role">Unity Developer</div>
+          <span class="now">Đang làm việc</span>
+        </div>
+        <ul class="pts">
+          <li>Phát triển và phát hành 2 game mobile lên Google Play với vai trò Main Developer.</li>
+          <li>Phối hợp với Game Designer và Artist để phân tích yêu cầu, đề xuất giải pháp kỹ thuật và triển khai tính năng.</li>
+          <li>Xây dựng Level Editor và custom tools giúp tăng tốc thiết kế, chỉnh sửa và quản lý bố cục màn chơi.</li>
+          <li>Phát triển và tích hợp VFX, Custom Shader, Particle System nâng cao chất lượng hình ảnh.</li>
+          <li>Triển khai Audio Feedback, Haptic Feedback và tối ưu timing để cải thiện trải nghiệm người chơi.</li>
+          <li>Tối ưu hiệu năng qua CPU/GPU Profiling, Draw Call Reduction và Asset Optimization.</li>
+          <li>Tích hợp SDK AdMob / AppLovin MAX (Banner, Interstitial, Rewarded), Firebase, Unity IAP.</li>
+        </ul>
+      </div>
+      <div class="job reveal">
+        <div>
+          <div class="when mono">6/2025 – 9/2025</div>
+          <div class="co">XgameGlobal</div>
+          <div class="role">Unity Developer</div>
+        </div>
+        <ul class="pts">
+          <li>Xây dựng và mở rộng các tính năng gameplay, đảm bảo khả năng tích hợp với hệ thống hiện có.</li>
+          <li>Phối hợp với Senior Developer trong quá trình triển khai, review code và cải thiện chất lượng mã nguồn.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow mono">// skills</div>
+    <h2>Kỹ năng</h2>
+    <div class="skills">
+      <div class="skill reveal"><h4><em>🎮</em>Unity</h4><div class="chips">
+        <span class="chip">Unity 6 / 2023 / 2021</span><span class="chip">Gameplay Programming</span><span class="chip">Physics 2D/3D</span><span class="chip">Animation</span><span class="chip">Spine</span><span class="chip">Timeline</span><span class="chip">NavMesh</span><span class="chip">Input System</span><span class="chip">ScriptableObject</span><span class="chip">Addressables</span><span class="chip">UI</span><span class="chip">Particle System</span><span class="chip">Shader / VFX</span></div></div>
+      <div class="skill reveal"><h4><em>💰</em>SDK &amp; Monetization</h4><div class="chips">
+        <span class="chip">AppLovin MAX</span><span class="chip">AdMob</span><span class="chip">Banner / Interstitial / Rewarded</span><span class="chip">Adverty</span><span class="chip">Firebase Analytics</span><span class="chip">Remote Config</span><span class="chip">Crashlytics</span><span class="chip">AppsFlyer</span><span class="chip">Unity IAP</span></div></div>
+      <div class="skill reveal"><h4><em>⚡</em>Tối ưu mobile</h4><div class="chips">
+        <span class="chip">Unity Profiler (CPU/GPU)</span><span class="chip">Sprite Atlas &amp; Batching</span><span class="chip">Giảm draw call</span><span class="chip">Nén texture</span><span class="chip">Object Pooling</span><span class="chip">Tối ưu asset</span></div></div>
+      <div class="skill reveal"><h4><em>🏗️</em>Kiến trúc &amp; Ngôn ngữ</h4><div class="chips">
+        <span class="chip">C#</span><span class="chip">Java</span><span class="chip">C++</span><span class="chip">OOP</span><span class="chip">SOLID</span><span class="chip">State Machine</span><span class="chip">Observer</span><span class="chip">Singleton</span><span class="chip">Service Locator</span><span class="chip">Cấu trúc dữ liệu &amp; giải thuật</span></div></div>
+      <div class="skill reveal"><h4><em>🛠️</em>Công cụ &amp; AI</h4><div class="chips">
+        <span class="chip">Git (branching, merge, conflict)</span><span class="chip">Custom Editor Tools</span><span class="chip">Odin Inspector</span><span class="chip">OpenUPM</span><span class="chip">Codex / Claude / Antigravity</span></div></div>
+      <div class="skill reveal"><h4><em>📊</em>Game Metrics &amp; Kỹ năng mềm</h4><div class="chips">
+        <span class="chip">D1/D7/D30 Retention</span><span class="chip">Playtime</span><span class="chip">CPI</span><span class="chip">ROAS</span><span class="chip">LTV</span><span class="chip">Ad IMP/DAU</span><span class="chip">Làm việc nhóm</span><span class="chip">Làm việc độc lập</span><span class="chip">Giải quyết vấn đề</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="eyebrow mono">// education</div>
+    <h2>Học vấn</h2>
+    <div class="two">
+      <div class="box reveal">
+        <div class="when mono" style="font-size:13px;color:var(--muted)">8/2021 – 3/2026</div>
+        <h3>Học viện Công nghệ Bưu chính Viễn thông (PTIT)</h3>
+        <p style="color:var(--muted)">Ngành Công nghệ thông tin · Chuyên ngành Công nghệ phần mềm</p>
+      </div>
+      <div class="box reveal">
+        <div class="when mono" style="font-size:13px;color:var(--muted)">Ngoại ngữ</div>
+        <h3>TOEIC 850</h3>
+        <p style="color:var(--muted)">Đọc tài liệu kỹ thuật và giao tiếp tiếng Anh trong công việc.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div class="eyebrow mono">// contact</div>
+      <h2>Cùng làm game nhé!</h2>
+      <p>Mình đang tìm kiếm vị trí Unity Developer để góp phần đưa sản phẩm lên top thị trường quốc tế. Liên hệ qua email hoặc điện thoại.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:nquangduy123@gmail.com">✉ nquangduy123@gmail.com</a>
+        <a class="btn ghost" href="tel:0981912696">📞 0981 912 696</a>
+        <a class="btn ghost" href="https://github.com/Geralt-t" target="_blank" rel="noopener">⌥ GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Nguyễn Quang Duy · Unity Developer · Hà Nội</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
